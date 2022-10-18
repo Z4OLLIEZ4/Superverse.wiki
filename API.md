@@ -162,6 +162,3 @@ public class MyPlugin extends JavaPlugin {
 
 }
 ```
-
----
-[Back to top](#API)
