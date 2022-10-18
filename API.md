@@ -82,6 +82,23 @@ getUnlockLevel();
 Returns an integer of the required superhero level to use the ability
 
 # Adding your own custom superhero
+Adding your own superhero is even easier. Since all special characteristics of superheroes are managed through abilities, all you need to do is register them to a class extending Superhero.
+
+It is also worth noting while we only supply CustomAbility to the superhero in the example below, it can take an ArrayList of abilities, or you can manually add unlimited ability arguments for the superhero to use.
+## Example superhero
+```java
+import org.bukkit.Color;
+
+public class CustomSuperhero extends Superhero {
+  
+	private static String name = "My First Superhero"; // The name of our superhero
+	private static Color potionColor = Color.fromRGB(100, 255, 0); // The color our potion item will appear in game (For the primary GUI and sryinges)
+
+	public CustomSuperhero() {
+		super(name, potionColor, new CustomAbility());
+	}
+}
+```
 
 # Registering your custom superhero
 Registering a superhero for Superverse to use is super simple, all you need to do is instantiate your class within your plugins onEnable() method.
