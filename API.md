@@ -12,7 +12,7 @@ Adding your own `Ability` is as simple as extending the `Ability` class, and pro
 * All functions retaining the boss bar and cooldowns are procedurally generated.
 * Abilities abide by polymorphism, and therefore any variables declared within your class will be local to the user, meaning they are per-player and not global for the whole `Ability`.
 * When the player leaves the game, or the server restarts/reloads, both `onAbilityEnd()` and `onCooldownEnd()` are called to clean-up.
-* It is not necessary to register an `Ability`. This is done automatically once it is added to a superhero.
+* It is not necessary to register an `Ability`. This is done automatically once it is added to a `Superhero`.
 ## Example Ability
 ```java
 public class CustomAbility extends Ability {
