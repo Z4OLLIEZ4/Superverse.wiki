@@ -85,7 +85,7 @@ Returns an `int` of the required `Superhero` level to use the `Ability`
 # Creating a superhero
 Adding your own `Superhero` is even easier. Since all special characteristics of superheroes are managed through abilities, all you need to do is register them to a class extending `Superhero`.
 
-It is also worth noting while we only supply CustomAbility to the superhero in the example below, it can take an `ArrayList` of `Ability` objects, or you can manually add unlimited `Ability` arguments for the superhero to use.
+It is also worth noting while we only supply CustomAbility to the `Superhero` in the example below, it can take an `ArrayList` of `Ability` objects, or you can manually add unlimited `Ability` arguments for the superhero to use.
 ## Example Superhero
 ```java
 import org.bukkit.Color;
