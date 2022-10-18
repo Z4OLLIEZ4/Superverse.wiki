@@ -3,11 +3,11 @@ The Superverse API is extremely capable since the entire plugin acts as a framew
 
 It is important to know that it is not necessary to program your own saving/loading/serialization for superheroes, as this is all managed internally to save you the hassle of doing so.
 # Table of Contents
-* [Adding your own custom ability](#Adding-your-own-custom-ability)
-* [Adding your own custom superhero](#Adding-your-own-custom-superhero)
-* [Registering your custom superhero](#Registering-your-custom-superhero)
+* [Creating an ability](#Creating-an-ability)
+* [Creating a superhero](#Creating-a-superhero)
+* [Registering your superhero](#Registering-your-superhero)
 
-# Adding your own custom ability
+# Creating an ability
 Adding your own `Ability` is as simple as extending the `Ability` class, and providing the required arguments to instantiate it. 
 * All functions retaining the boss bar and cooldowns are procedurally generated.
 * Abilities abide by polymorphism, and therefore any variables declared within your class will be local to the user, meaning they are per-player and not global for the whole `Ability`.
@@ -82,7 +82,7 @@ getUnlockLevel();
 ```
 Returns an `int` of the required `Superhero` level to use the `Ability`
 
-# Adding your own custom superhero
+# Creating a superhero
 Adding your own `Superhero` is even easier. Since all special characteristics of superheroes are managed through abilities, all you need to do is register them to a class extending `Superhero`.
 
 It is also worth noting while we only supply CustomAbility to the superhero in the example below, it can take an `ArrayList` of `Ability` objects, or you can manually add unlimited `Ability` arguments for the superhero to use.
@@ -149,7 +149,7 @@ setLevel(int level);
 ```
 Sets the level of the `Superhero`
 
-# Registering your custom superhero
+# Registering your superhero
 Registering a `Superhero` for Superverse to use is super simple, all you need to do is instantiate your class within your plugins `onEnable()` method.
 ### Example
 ```java
@@ -162,3 +162,5 @@ public class MyPlugin extends JavaPlugin {
 
 }
 ```
+
+[Back to top](#API)
