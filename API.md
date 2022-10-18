@@ -13,7 +13,7 @@ Adding your own ability is as simple as extending the Ability class, and providi
 * Abilities abide by polymorphism, and therefore any variables declared within your class will be local to the user, meaning they are per-player and not global for the whole ability.
 * When the player leaves the game, or the server restarts/reloads, both onAbilityEnd() and onCooldownEnd() are called to clean-up.
 * It is not necessary to register an ability. This is done automatically once it is added to a superhero.
-## Example ability
+## Example Ability
 ```java
 public class CustomAbility extends Ability {
 
@@ -85,20 +85,67 @@ Returns an integer of the required superhero level to use the ability
 Adding your own superhero is even easier. Since all special characteristics of superheroes are managed through abilities, all you need to do is register them to a class extending Superhero.
 
 It is also worth noting while we only supply CustomAbility to the superhero in the example below, it can take an ArrayList of abilities, or you can manually add unlimited ability arguments for the superhero to use.
-## Example superhero
+## Example Superhero
 ```java
 import org.bukkit.Color;
 
 public class CustomSuperhero extends Superhero {
   
 	private static String name = "My First Superhero"; // The name of our superhero
-	private static Color potionColor = Color.fromRGB(100, 255, 0); // The color our potion item will appear in game (For the primary GUI and sryinges)
+	private static Color potionColor = Color.fromRGB(100, 255, 0); // The color the potion item will appear in the primary GUI and syringes. Can be null.
 
 	public CustomSuperhero() {
 		super(name, potionColor, new CustomAbility());
 	}
 }
 ```
+## Other internal methods inherited by the Superhero class
+```java
+getPotionColor();
+```
+Will return the color the potion uses for syringes and within GUI's
+* If the color supplied was null, it will return Color.TEAL
+
+```java
+getAbility();
+```
+Will return the selected Ability
+* If no Ability is selected, it will return null
+
+```java
+getSelectedAbility();
+```
+Will return the selected ability index
+
+```java
+setSelectedAbility(int selectedAbility);
+```
+Will set the ability index
+
+```java
+hasCachedAbility();
+```
+Will return true provided an ability is still cooling down. Do not use any other methods retaining to the cache, they are for internal use only and will cause issues.
+
+```java
+getName();
+```
+Returns the name of the superhero
+
+```java
+getAbilities();
+```
+Returns an ArrayList of the abilities the superhero has
+
+```java
+getLevel();
+```
+Returns the level of the superhero
+
+```java
+setLevel(int level);
+```
+Sets the level of the superhero
 
 # Registering your custom superhero
 Registering a superhero for Superverse to use is super simple, all you need to do is instantiate your class within your plugins onEnable() method.
