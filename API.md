@@ -37,7 +37,7 @@ public class CustomAbility extends Ability {
 	public void onAbilityEnd(Player player) {
 	}
 
-	// Code to be called when the cooldown ends (After cooldownTicks ticks) "player" refers to the player who activated the ability.
+	// Code to be called when the cooldown ends (After abilityDuration + cooldownTicks ticks) "player" refers to the player who activated the ability.
 	@Override
 	public void onCooldownEnd(Player player) {
 	}
@@ -81,6 +81,11 @@ Returns an `int` of the `Ability` cooldown, measured in ticks.
 getUnlockLevel();
 ```
 Returns an `int` of the required `Superhero` level to use the `Ability`
+
+```java
+getTotalDuration();
+```
+Return an `int` of the sum of `getAbilityDuration()` and `getCooldownTicks()`
 
 # Creating a superhero
 Adding your own `Superhero` is even easier. Since all special characteristics of superheroes are managed through abilities, all you need to do is register them to a class extending `Superhero`.
