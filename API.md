@@ -57,10 +57,14 @@ Returns the `BossBar` object displayed for the player.
 * Please only touch this if you absolutely know what you are doing, all boss bar calculations are done internally.
 
 ```java
-isRefreshed(Player player);
+isRefreshed();
 ```
-Returns a boolean of whether or not the `Ability` is refreshed.
-* This should only be called provided `getBar(Player player)` is not null.
+Returns a boolean of whether or not the `Ability` cooldown has ended.
+
+```java
+isActive();
+```
+Returns a boolean of whether or not the `Ability` is active currently.
 
 ```java
 getAbilityDuration();
