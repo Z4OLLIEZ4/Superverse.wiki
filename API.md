@@ -42,6 +42,11 @@ public class CustomAbility extends Ability {
 	public void onCooldownEnd(Player player) {
 	}
 
+	// Code to be called periodically while the ability is selected (After Variables.Ambience-Refresh-Rate ticks in the config.yml) "player" refers to the player who has the ability selected.
+	@Override
+	public void onAmbience(Player player) {
+	}
+
 }
 ```
 ## Other internal methods inherited by the Ability class
@@ -86,6 +91,11 @@ Returns an `int` of the required `Superhero` level to use the `Ability`
 getTotalDuration();
 ```
 Return an `int` of the sum of `getAbilityDuration()` and `getCooldownTicks()`
+
+```java
+getAmbienceTicks();
+```
+Return an `int` of the sum of how frequently in ticks the `onAmbience()` method will be called
 
 # Creating a superhero
 Adding your own `Superhero` is even easier. Since all special characteristics of superheroes are managed through abilities, all you need to do is register them to a class extending `Superhero`.
